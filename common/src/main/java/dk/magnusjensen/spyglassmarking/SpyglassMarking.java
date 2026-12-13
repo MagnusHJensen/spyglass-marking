@@ -16,11 +16,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * Server side: checks a mark request and sends the mark to everyone who should see it.
- */
 public final class SpyglassMarking {
-    /** Game time of each player's last mark. Weak keys, so players who leave are dropped. */
+    // Weak keys, so players who leave don't stay in the map.
     private static final Map<ServerPlayer, Long> LAST_MARK = new WeakHashMap<>();
 
     private SpyglassMarking() {
@@ -34,11 +31,7 @@ public final class SpyglassMarking {
 
         ServerLevel level = marker.serverLevel();
         Entity target = level.getEntity(request.entityId());
-        if (!canBeMarked(marker, target)) {
-            return;
-        }
-
-        if (!tryUseCooldown(marker)) {
+        if (!canBeMarked(marker, target) || !tryUseCooldown(marker)) {
             return;
         }
 
@@ -51,10 +44,7 @@ public final class SpyglassMarking {
         }
     }
 
-    /**
-     * @return false if the player marked something too recently, otherwise starts a new cooldown.
-     */
-    static boolean tryUseCooldown(ServerPlayer marker) {
+    private static boolean tryUseCooldown(ServerPlayer marker) {
         long now = marker.level().getGameTime();
         long cooldownTicks = Math.round(SpyglassMarkingConfig.CONFIG.cooldownSeconds.get() * 20);
         Long last = LAST_MARK.get(marker);
@@ -65,7 +55,7 @@ public final class SpyglassMarking {
         return true;
     }
 
-    static boolean canBeMarked(ServerPlayer marker, Entity target) {
+    private static boolean canBeMarked(ServerPlayer marker, Entity target) {
         if (!(target instanceof LivingEntity) || target instanceof ArmorStand || target == marker
             || !target.isAlive() || target.isSpectator() || target.isInvisible()) {
             return false;
@@ -76,7 +66,7 @@ public final class SpyglassMarking {
             return false;
         }
 
-        // No marking through walls: some part of the target has to be in plain sight.
+        // No marking through walls, but a target half behind a block still counts.
         Vec3 eye = marker.getEyePosition();
         for (Vec3 point : new Vec3[]{target.getEyePosition(), target.getBoundingBox().getCenter(), target.position()}) {
             if (marker.level().clip(new ClipContext(eye, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, marker)).getType() == HitResult.Type.MISS) {
@@ -86,7 +76,7 @@ public final class SpyglassMarking {
         return false;
     }
 
-    static boolean canSee(ServerPlayer viewer, ServerPlayer marker, SpyglassMarkingConfig config) {
+    private static boolean canSee(ServerPlayer viewer, ServerPlayer marker, SpyglassMarkingConfig config) {
         return viewer == marker
             || config.visibleTo.get() == SpyglassMarkingConfig.Visibility.ALL
             || viewer.isAlliedTo(marker);

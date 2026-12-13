@@ -4,9 +4,6 @@ import dk.magnusjensen.spyglassmarking.Constants;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Server to client: make this entity glow in this color for this many ticks.
- */
 public record MarkPayload(int entityId, int durationTicks, int color) {
     public static final ResourceLocation ID = new ResourceLocation(Constants.MOD_ID, "mark");
 

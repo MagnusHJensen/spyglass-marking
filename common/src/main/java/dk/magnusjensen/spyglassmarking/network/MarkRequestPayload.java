@@ -4,9 +4,6 @@ import dk.magnusjensen.spyglassmarking.Constants;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Client to server: "I left-clicked this entity while looking through a spyglass".
- */
 public record MarkRequestPayload(int entityId) {
     public static final ResourceLocation ID = new ResourceLocation(Constants.MOD_ID, "mark_request");
 
