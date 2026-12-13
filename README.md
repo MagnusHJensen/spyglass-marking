@@ -26,7 +26,7 @@ Install the mod on the server and on the clients that should mark or see marks. 
 
 Join my [Discord](https://discord.gg/PHu8k32M3q) for support and updates!
 - [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/spyglass-marking)
-- [Modrinth page](https://modrinth.com/mod/spyglass-marking)
+- [Modrinth page](https://modrinth.com/project/spyglass-marking)
 
 ## Thanks to
 
