@@ -53,7 +53,7 @@ public final class SpyglassMarkingClient {
         long now = minecraft.level.getGameTime();
         MARKS.values().removeIf(mark -> mark.expiresAt() <= now);
 
-        if (!player.isScoping() || minecraft.gui.screen() != null) {
+        if (!player.isScoping() || minecraft.screen != null) {
             return;
         }
         boolean clicked = false;
