@@ -5,10 +5,6 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.regex.Pattern;
 
-/**
- * Stored in config/ on the server. Clients get everything they need in the mark itself.
- * Registered natively on NeoForge, and through Forge Config API Port on Fabric.
- */
 public final class SpyglassMarkingConfig {
     public static final SpyglassMarkingConfig CONFIG;
     public static final ModConfigSpec SPEC;
