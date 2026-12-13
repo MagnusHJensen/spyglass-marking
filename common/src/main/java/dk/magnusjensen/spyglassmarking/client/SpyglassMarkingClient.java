@@ -18,11 +18,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Client side: turns a left-click while zoomed into a mark request, and keeps track of what is glowing.
- */
 public final class SpyglassMarkingClient {
-    /** Further than any server will accept; the server decides the real limit. */
+    // Further than any server will accept; the server decides the real limit.
     private static final double REACH = 512;
 
     private static final Int2ObjectMap<Mark> MARKS = new Int2ObjectOpenHashMap<>();
@@ -78,7 +75,7 @@ public final class SpyglassMarkingClient {
     }
 
     public static boolean isMarked(Entity entity) {
-        return !MARKS.isEmpty() && entity.level() == marksLevel && MARKS.containsKey(entity.getId());
+        return entity.level() == marksLevel && MARKS.containsKey(entity.getId());
     }
 
     public static int markColor(Entity entity) {
@@ -101,9 +98,7 @@ public final class SpyglassMarkingClient {
     private record Mark(long expiresAt, int color) {
     }
 
-    /** Sends mark requests to the server, implemented per loader. */
     public interface Sender {
-        /** Whether the server we're connected to has the mod. */
         boolean canSend();
 
         void send(MarkRequestPayload payload);
