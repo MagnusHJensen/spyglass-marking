@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class NeoForgeSpyglassMarking {
 
     public NeoForgeSpyglassMarking(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.LOCAL, SpyglassMarkingConfig.SPEC);
+        container.registerConfig(ModConfig.Type.COMMON, SpyglassMarkingConfig.SPEC);
         modBus.addListener(NeoForgeSpyglassMarking::registerPayloads);
     }
 
