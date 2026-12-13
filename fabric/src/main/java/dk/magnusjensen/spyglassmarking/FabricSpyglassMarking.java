@@ -1,23 +1,21 @@
 package dk.magnusjensen.spyglassmarking;
 
 import dk.magnusjensen.spyglassmarking.config.SpyglassMarkingConfig;
-import dk.magnusjensen.spyglassmarking.network.MarkPayload;
 import dk.magnusjensen.spyglassmarking.network.MarkRequestPayload;
-import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.api.config.v2.ForgeConfigRegistry;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.neoforged.fml.config.ModConfig;
+import net.minecraftforge.fml.config.ModConfig;
 
 public class FabricSpyglassMarking implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        NeoForgeConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, SpyglassMarkingConfig.SPEC);
+        ForgeConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, SpyglassMarkingConfig.SPEC);
 
-        PayloadTypeRegistry.playC2S().register(MarkRequestPayload.TYPE, MarkRequestPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(MarkPayload.TYPE, MarkPayload.CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(MarkRequestPayload.TYPE,
-            (payload, context) -> SpyglassMarking.onMarkRequest(context.player(), payload));
+        ServerPlayNetworking.registerGlobalReceiver(MarkRequestPayload.ID, (server, player, handler, buf, responseSender) -> {
+            MarkRequestPayload payload = MarkRequestPayload.read(buf);
+            server.execute(() -> SpyglassMarking.onMarkRequest(player, payload));
+        });
     }
 }

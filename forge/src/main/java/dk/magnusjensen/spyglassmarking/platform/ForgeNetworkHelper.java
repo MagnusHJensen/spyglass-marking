@@ -1,19 +1,20 @@
 package dk.magnusjensen.spyglassmarking.platform;
 
+import dk.magnusjensen.spyglassmarking.ForgeSpyglassMarking;
 import dk.magnusjensen.spyglassmarking.network.MarkPayload;
 import dk.magnusjensen.spyglassmarking.platform.services.INetworkHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.network.PacketDistributor;
 
-public class NeoForgeNetworkHelper implements INetworkHelper {
+public class ForgeNetworkHelper implements INetworkHelper {
 
     @Override
     public boolean canReceiveMarks(ServerPlayer player) {
-        return player.connection.hasChannel(MarkPayload.TYPE);
+        return ForgeSpyglassMarking.CHANNEL.isRemotePresent(player.connection.connection);
     }
 
     @Override
     public void sendMark(ServerPlayer player, MarkPayload payload) {
-        PacketDistributor.sendToPlayer(player, payload);
+        ForgeSpyglassMarking.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), payload);
     }
 }

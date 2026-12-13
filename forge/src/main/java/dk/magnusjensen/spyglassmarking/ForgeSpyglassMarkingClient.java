@@ -5,32 +5,34 @@ import dk.magnusjensen.spyglassmarking.network.MarkPayload;
 import dk.magnusjensen.spyglassmarking.network.MarkRequestPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
 
-@Mod(value = Constants.MOD_ID, dist = Dist.CLIENT)
-public class NeoForgeSpyglassMarkingClient {
+public final class ForgeSpyglassMarkingClient {
 
-    public NeoForgeSpyglassMarkingClient() {
+    private ForgeSpyglassMarkingClient() {
+    }
+
+    static void init() {
         SpyglassMarkingClient.init(new SpyglassMarkingClient.Sender() {
             @Override
             public boolean canSend() {
                 ClientPacketListener connection = Minecraft.getInstance().getConnection();
-                return connection != null && connection.hasChannel(MarkRequestPayload.TYPE);
+                return connection != null && ForgeSpyglassMarking.CHANNEL.isRemotePresent(connection.getConnection());
             }
 
             @Override
             public void send(MarkRequestPayload payload) {
-                PacketDistributor.sendToServer(payload);
+                ForgeSpyglassMarking.CHANNEL.sendToServer(payload);
             }
         });
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> SpyglassMarkingClient.onClientTickStart(Minecraft.getInstance()));
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+            if (event.phase == TickEvent.Phase.START) {
+                SpyglassMarkingClient.onClientTickStart(Minecraft.getInstance());
+            }
+        });
     }
 
-    // Only ever called on the client, so the client class is never loaded on a dedicated server.
     static void onMark(MarkPayload payload) {
         SpyglassMarkingClient.onMark(payload);
     }

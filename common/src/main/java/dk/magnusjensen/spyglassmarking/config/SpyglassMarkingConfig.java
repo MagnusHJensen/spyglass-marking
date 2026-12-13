@@ -1,26 +1,26 @@
 package dk.magnusjensen.spyglassmarking.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.regex.Pattern;
 
 /**
  * Stored in config/ on the server. Clients get everything they need in the mark itself.
- * Registered natively on NeoForge, and through Forge Config API Port on Fabric.
+ * Registered natively on Forge, and through Forge Config API Port on Fabric.
  */
 public final class SpyglassMarkingConfig {
     public static final SpyglassMarkingConfig CONFIG;
-    public static final ModConfigSpec SPEC;
+    public static final ForgeConfigSpec SPEC;
     private static final Pattern HEX_COLOR = Pattern.compile("#?[0-9a-fA-F]{6}");
 
-    public final ModConfigSpec.EnumValue<Visibility> visibleTo;
-    public final ModConfigSpec.IntValue glowSeconds;
-    public final ModConfigSpec.ConfigValue<String> glowColor;
-    public final ModConfigSpec.DoubleValue cooldownSeconds;
-    public final ModConfigSpec.IntValue maxDistance;
+    public final ForgeConfigSpec.EnumValue<Visibility> visibleTo;
+    public final ForgeConfigSpec.IntValue glowSeconds;
+    public final ForgeConfigSpec.ConfigValue<String> glowColor;
+    public final ForgeConfigSpec.DoubleValue cooldownSeconds;
+    public final ForgeConfigSpec.IntValue maxDistance;
 
-    private SpyglassMarkingConfig(ModConfigSpec.Builder builder) {
+    private SpyglassMarkingConfig(ForgeConfigSpec.Builder builder) {
         visibleTo = builder
             .comment("Who sees a mark. TEAM: the marker and players on their scoreboard team (/team). ALL: every player.")
             .defineEnum("visibleTo", Visibility.TEAM);
@@ -49,7 +49,7 @@ public final class SpyglassMarkingConfig {
     }
 
     static {
-        Pair<SpyglassMarkingConfig, ModConfigSpec> pair = new ModConfigSpec.Builder().configure(SpyglassMarkingConfig::new);
+        Pair<SpyglassMarkingConfig, ForgeConfigSpec> pair = new ForgeConfigSpec.Builder().configure(SpyglassMarkingConfig::new);
         CONFIG = pair.getLeft();
         SPEC = pair.getRight();
     }
