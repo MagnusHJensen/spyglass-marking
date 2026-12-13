@@ -3,7 +3,7 @@ package dk.magnusjensen.spyglassmarking;
 import dk.magnusjensen.spyglassmarking.config.SpyglassMarkingConfig;
 import dk.magnusjensen.spyglassmarking.network.MarkPayload;
 import dk.magnusjensen.spyglassmarking.network.MarkRequestPayload;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -13,10 +13,10 @@ public class FabricSpyglassMarking implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, SpyglassMarkingConfig.SPEC);
+        NeoForgeConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, SpyglassMarkingConfig.SPEC);
 
-        PayloadTypeRegistry.serverboundPlay().register(MarkRequestPayload.TYPE, MarkRequestPayload.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(MarkPayload.TYPE, MarkPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(MarkRequestPayload.TYPE, MarkRequestPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(MarkPayload.TYPE, MarkPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(MarkRequestPayload.TYPE,
             (payload, context) -> SpyglassMarking.onMarkRequest(context.player(), payload));
     }

@@ -5,7 +5,7 @@ import dk.magnusjensen.spyglassmarking.network.MarkPayload;
 import dk.magnusjensen.spyglassmarking.network.MarkRequestPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -24,7 +24,7 @@ public class NeoForgeSpyglassMarkingClient {
 
             @Override
             public void send(MarkRequestPayload payload) {
-                ClientPacketDistributor.sendToServer(payload);
+                PacketDistributor.sendToServer(payload);
             }
         });
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> SpyglassMarkingClient.onClientTickStart(Minecraft.getInstance()));

@@ -32,7 +32,7 @@ public final class SpyglassMarking {
             return;
         }
 
-        ServerLevel level = marker.level();
+        ServerLevel level = marker.serverLevel();
         Entity target = level.getEntity(request.entityId());
         if (!canBeMarked(marker, target)) {
             return;
